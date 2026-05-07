@@ -10,7 +10,7 @@ const ThemeLanding = () => {
     { icon: Disc3, title: "Albums CPT", desc: "Discography with release year, streaming URL, per-album tracklist. Genre taxonomy included." },
     { icon: Users, title: "5 Shortcodes", desc: "[stiband_flow_tours] [stiband_flow_new_album] [stiband_flow_albums] [stiband_flow_band] [stiband_flow_news] — drop into any Page Builder cell." },
     { icon: FileCode, title: "Page Builder native", desc: "Real panels_data structures on every page. Drag, drop, edit rows directly in SiteOrigin Page Builder." },
-    { icon: ImageIcon, title: "One-click demo importer", desc: "Appearance → Stiband Demo creates all 6 pages with layouts pre-populated, builds the menu, sets the static front page." },
+    { icon: ImageIcon, title: "STIBANDFLOW admin menu", desc: "Top-level sidebar menu with Dashboard, Install Demo, Delete Demo, Tours, Albums, Customizer & Menus shortcuts — everything one click away." },
     { icon: Music, title: "Black/white minimal", desc: "Lato light + bold, outlined buttons, alternating black ↔ white sections. No accent colour, no gradients." },
   ];
 
@@ -140,8 +140,8 @@ const ThemeLanding = () => {
             <li>
               <span className="sf-step-num">04</span>
               <div>
-                <h4>Run the demo importer</h4>
-                <p>Go to <code>Appearance → Stiband Demo</code> and click <strong>Install demo content</strong>. All six pages, the primary menu, and the static front page are created automatically.</p>
+                <h4>Open the STIBANDFLOW menu</h4>
+                <p>A new top-level <code>STIBANDFLOW</code> menu appears in your WordPress sidebar. Open it and click <strong>Install Demo Content</strong>. All six pages, six tour dates, four albums (with tracklists & cover art), three news posts, the primary navigation menu, and the static front page are created in one click. A <strong>Delete Demo Content</strong> button is included for a clean rollback whenever you want.</p>
               </div>
             </li>
             <li>
