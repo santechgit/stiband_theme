@@ -1,0 +1,17 @@
+/*
+Theme Name: Stiband Flow
+Theme URI: https://example.com/stiband-flow
+Author: Stiband
+Author URI: https://example.com
+Description: Stiband Flow is a bold, modern WordPress theme crafted for musicians, bands, solo artists, DJs, and music labels. It features a full-width hero with overlay menu, tour dates listing, album showcase, band biography section, and a music streaming area. Built with clean semantic HTML5, mobile-first responsive CSS, custom post types for Tours and Albums, full Customizer integration, translation-ready, and gutenberg-compatible.
+Version: 1.0.0
+Requires at least: 5.8
+Tested up to: 6.5
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: stiband-flow
+Tags: one-column, two-columns, custom-background, custom-colors, custom-header, custom-menu, custom-logo, featured-images, full-width-template, post-formats, threaded-comments, translation-ready, blog, music, entertainment
+*/
+
+/* All visual styles live in assets/css/theme.css. This file is required by WordPress for the theme header. */
