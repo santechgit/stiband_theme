@@ -88,7 +88,7 @@ add_action( 'widgets_init', 'stiband_flow_widgets_init' );
 function stiband_flow_scripts() {
 	$theme_uri = get_template_directory_uri();
 
-	wp_enqueue_style( 'stiband-flow-fonts', 'https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap', array(), null );
+	wp_enqueue_style( 'stiband-flow-fonts', 'https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&display=swap', array(), null );
 	wp_enqueue_style( 'stiband-flow-style', get_stylesheet_uri(), array(), STIBAND_FLOW_VERSION );
 	wp_enqueue_style( 'stiband-flow-main', $theme_uri . '/assets/css/theme.css', array( 'stiband-flow-style' ), STIBAND_FLOW_VERSION );
 
@@ -106,6 +106,8 @@ add_action( 'wp_enqueue_scripts', 'stiband_flow_scripts' );
 require get_template_directory() . '/inc/cpt.php';
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/template-tags.php';
+require get_template_directory() . '/inc/siteorigin-panels.php';
+require get_template_directory() . '/inc/demo-importer.php';
 
 /**
  * Body classes.

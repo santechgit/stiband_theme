@@ -77,7 +77,7 @@ function stiband_flow_customize_register( $wp_customize ) {
 
 	// Colors.
 	$wp_customize->add_setting( 'stiband_flow_accent', array(
-		'default'           => '#ff3b3b',
+		'default'           => '#ffffff',
 		'sanitize_callback' => 'sanitize_hex_color',
 		'transport'         => 'postMessage',
 	) );
@@ -134,7 +134,7 @@ add_action( 'customize_register', 'stiband_flow_customize_register' );
  * Output customizer accent color CSS.
  */
 function stiband_flow_customizer_css() {
-	$accent = get_theme_mod( 'stiband_flow_accent', '#ff3b3b' );
+	$accent = get_theme_mod( 'stiband_flow_accent', '#ffffff' );
 	?>
 	<style id="stiband-flow-customizer-css">
 		:root { --sf-accent: <?php echo esc_attr( $accent ); ?>; }

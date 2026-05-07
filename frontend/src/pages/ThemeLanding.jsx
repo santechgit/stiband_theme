@@ -1,107 +1,106 @@
 import React from "react";
-import { Download, Music2, Calendar, Disc3, Users, Newspaper, Palette, Code2, Box, Check } from "lucide-react";
+import { Download, Calendar, Disc3, Users, Image as ImageIcon, Music, FileCode, Check, ArrowRight } from "lucide-react";
 
 const ThemeLanding = () => {
   const downloadUrl = `${process.env.PUBLIC_URL || ""}/downloads/stiband_flow.zip`;
   const previewUrl = `${process.env.PUBLIC_URL || ""}/downloads/stiband_flow-preview.png`;
 
   const features = [
-    { icon: Calendar, title: "Tour Dates CPT", desc: "Custom post type with date, venue, city, and ticket URL fields. Auto-sorted by upcoming date." },
-    { icon: Disc3, title: "Albums CPT", desc: "Discography with release year, streaming URL, and per-album tracklist. Genre taxonomy included." },
-    { icon: Users, title: "Band Page Section", desc: "Pull bio from the page slug `the-band` straight into the homepage. Includes featured image." },
-    { icon: Newspaper, title: "News & Blog", desc: "Latest 3 posts on homepage, full archive, single post template, threaded comments." },
-    { icon: Palette, title: "Customizer", desc: "Hero text/image, accent color, social/streaming links, footer copy — all live in Appearance → Customize." },
-    { icon: Code2, title: "Translation-ready", desc: "Text domain `stiband-flow`, all strings escaped & localized. GPL v2 licensed." },
+    { icon: Calendar, title: "Tour Dates CPT", desc: "Custom post type with date, venue, city, ticket URL fields. Auto-sorted ascending by upcoming date." },
+    { icon: Disc3, title: "Albums CPT", desc: "Discography with release year, streaming URL, per-album tracklist. Genre taxonomy included." },
+    { icon: Users, title: "5 Shortcodes", desc: "[stiband_flow_tours] [stiband_flow_new_album] [stiband_flow_albums] [stiband_flow_band] [stiband_flow_news] — drop into any Page Builder cell." },
+    { icon: FileCode, title: "Page Builder native", desc: "Real panels_data structures on every page. Drag, drop, edit rows directly in SiteOrigin Page Builder." },
+    { icon: ImageIcon, title: "One-click demo importer", desc: "Appearance → Stiband Demo creates all 6 pages with layouts pre-populated, builds the menu, sets the static front page." },
+    { icon: Music, title: "Black/white minimal", desc: "Lato light + bold, outlined buttons, alternating black ↔ white sections. No accent colour, no gradients." },
   ];
 
-  const sections = [
-    "Hero with overlay menu, eyebrow, big display title, dual CTAs",
-    "Tour dates list with date stamp, venue, city, ticket button",
-    "New album spotlight (latest album auto-pulled)",
-    "Full discography grid (responsive 4 → 3 → 2 columns)",
-    "The band — auto-pulled from page with slug 'the-band'",
-    "Latest news / blog post grid",
-    "Footer with 4 widget areas, social icons, footer menu",
+  const pages = [
+    { num: "01", name: "Home", desc: "Hero · Tour · Album · Discography · Band · News" },
+    { num: "02", name: "Tour Guide", desc: "Hero · Full tour-dates list with tickets" },
+    { num: "03", name: "New Release", desc: "Hero · Latest album spotlight · Other releases" },
+    { num: "04", name: "The Band", desc: "Hero · Bio + image · Upcoming shows" },
+    { num: "05", name: "The Music", desc: "Hero · Full discography grid" },
+    { num: "06", name: "The Gallery", desc: "Hero · 3-column photo grid placeholder" },
   ];
 
   return (
     <div data-testid="theme-landing" className="sf-page-root">
       {/* Hero */}
       <section className="sf-hero-section">
-        <div className="sf-noise" aria-hidden="true" />
         <div className="sf-container">
-          <div className="sf-eyebrow" data-testid="hero-eyebrow">WORDPRESS THEME · v1.0.0</div>
+          <div className="sf-eyebrow" data-testid="hero-eyebrow">WORDPRESS THEME · v1.0.0 · GPL</div>
           <h1 className="sf-display" data-testid="hero-title">
-            STIBAND<br />FLOW
+            THIS IS<br /><strong>STIBAND FLOW</strong>
           </h1>
           <p className="sf-lead" data-testid="hero-lead">
-            A bold WordPress theme for musicians, bands & labels. Inspired by the structure of SiteOrigin&apos;s Bandit pack — built from scratch as a stand-alone theme with custom post types, full Customizer support, and a hand-crafted dark editorial layout.
+            BANDIT-STYLE WORDPRESS THEME · BLACK &amp; WHITE MINIMAL · FULL SITEORIGIN PAGE BUILDER · 6 PRE-BUILT PAGES
           </p>
           <div className="sf-cta-row">
             <a
               href={downloadUrl}
-              className="sf-btn sf-btn-primary"
+              className="sf-btn"
               download="stiband_flow.zip"
               data-testid="download-zip-button"
             >
-              <Download size={18} />
-              <span>Download Theme (.zip)</span>
+              <Download size={14} />
+              <span>Download Theme</span>
             </a>
-            <a href="#install" className="sf-btn sf-btn-outline" data-testid="install-link">
-              <Box size={18} />
-              <span>Installation Guide</span>
+            <a href="#install" className="sf-btn" data-testid="install-link">
+              <span>Installation</span>
+              <ArrowRight size={14} />
             </a>
           </div>
           <div className="sf-meta-row" data-testid="meta-row">
-            <span><Check size={14} /> 22 files · 92 KB</span>
-            <span><Check size={14} /> WordPress 5.8+</span>
-            <span><Check size={14} /> PHP 7.4+</span>
-            <span><Check size={14} /> GPL v2</span>
+            <span><Check size={12} /> 35 files</span>
+            <span><Check size={12} /> 82 KB</span>
+            <span><Check size={12} /> WP 5.8+</span>
+            <span><Check size={12} /> PHP 7.4+</span>
+            <span><Check size={12} /> Page Builder ready</span>
           </div>
         </div>
       </section>
 
       {/* Preview */}
-      <section className="sf-section sf-preview-section">
+      <section className="sf-section">
         <div className="sf-container">
-          <div className="sf-section-num">01 · PREVIEW</div>
-          <h2 className="sf-section-title">What it looks like</h2>
+          <div className="sf-section-num sf-center">PREVIEW</div>
+          <h2 className="sf-section-title sf-center"><strong>WHAT IT</strong> LOOKS LIKE</h2>
           <div className="sf-preview-frame" data-testid="theme-preview">
             <img src={previewUrl} alt="Stiband Flow theme preview" />
           </div>
         </div>
       </section>
 
-      {/* Sections list */}
-      <section className="sf-section sf-sections-section">
-        <div className="sf-container sf-grid-2">
-          <div>
-            <div className="sf-section-num">02 · LAYOUT</div>
-            <h2 className="sf-section-title">Front-page sections</h2>
-            <p className="sf-muted">
-              The front-page template assembles a one-page site from your Tours, Albums, blog posts, and a "The Band" page — no page-builder plugin required.
-            </p>
-          </div>
-          <ul className="sf-sections-list" data-testid="sections-list">
-            {sections.map((s, i) => (
-              <li key={i}>
-                <span className="sf-num-pill">{String(i + 1).padStart(2, "0")}</span>
-                <span>{s}</span>
-              </li>
+      {/* 6 Pages */}
+      <section className="sf-section sf-section--light">
+        <div className="sf-container">
+          <div className="sf-section-num sf-center">SIX PAGES</div>
+          <h2 className="sf-section-title sf-center"><strong>BUILT WITH</strong> SITEORIGIN PAGE BUILDER</h2>
+          <p className="sf-muted" style={{ textAlign: "center", margin: "0 auto 0", maxWidth: 580 }}>
+            Each page ships as a real Page Builder layout — full-stretched rows, custom row styles, drag-and-drop ready.
+            One click in <code>Appearance → Stiband Demo</code> creates them all.
+          </p>
+          <div className="sf-pages-grid" data-testid="pages-grid">
+            {pages.map((p) => (
+              <div key={p.num} className="sf-page-card" data-testid={`page-${p.num}`}>
+                <div className="sf-page-card__num">{p.num}</div>
+                <div className="sf-page-card__name">{p.name}</div>
+                <p className="sf-page-card__desc">{p.desc}</p>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
       {/* Features */}
-      <section className="sf-section sf-features-section">
+      <section className="sf-section">
         <div className="sf-container">
-          <div className="sf-section-num sf-center">03 · FEATURES</div>
-          <h2 className="sf-section-title sf-center">Built like a real theme</h2>
+          <div className="sf-section-num sf-center">UNDER THE HOOD</div>
+          <h2 className="sf-section-title sf-center"><strong>BUILT</strong> LIKE A REAL THEME</h2>
           <div className="sf-feature-grid" data-testid="feature-grid">
             {features.map((f, i) => (
               <div key={i} className="sf-feature-card" data-testid={`feature-${i}`}>
-                <div className="sf-feature-icon"><f.icon size={22} /></div>
+                <div className="sf-feature-icon"><f.icon size={20} /></div>
                 <h3>{f.title}</h3>
                 <p>{f.desc}</p>
               </div>
@@ -111,52 +110,52 @@ const ThemeLanding = () => {
       </section>
 
       {/* Install */}
-      <section className="sf-section sf-install-section" id="install">
+      <section className="sf-section sf-section--light" id="install">
         <div className="sf-container">
-          <div className="sf-section-num">04 · INSTALL</div>
-          <h2 className="sf-section-title">Installation in 60 seconds</h2>
+          <div className="sf-section-num sf-center">INSTALL</div>
+          <h2 className="sf-section-title sf-center"><strong>FIVE STEPS · </strong>TWO MINUTES</h2>
 
           <ol className="sf-steps" data-testid="install-steps">
             <li>
-              <span className="sf-step-num">1</span>
+              <span className="sf-step-num">01</span>
               <div>
                 <h4>Download the ZIP</h4>
-                <p>Click the download button above to get <code>stiband_flow.zip</code>.</p>
+                <p>Click the download button to get <code>stiband_flow.zip</code> (82 KB).</p>
               </div>
             </li>
             <li>
-              <span className="sf-step-num">2</span>
+              <span className="sf-step-num">02</span>
               <div>
                 <h4>Upload to WordPress</h4>
-                <p>In your admin, go to <code>Appearance → Themes → Add New → Upload Theme</code>. Choose the ZIP and click <strong>Install Now</strong>, then <strong>Activate</strong>.</p>
+                <p>WP admin: <code>Appearance → Themes → Add New → Upload Theme</code>. Choose the ZIP, click Install Now, then Activate.</p>
               </div>
             </li>
             <li>
-              <span className="sf-step-num">3</span>
+              <span className="sf-step-num">03</span>
               <div>
-                <h4>Add Tour Dates &amp; Albums</h4>
-                <p>Two new menu items appear in the WordPress sidebar: <code>Tours</code> and <code>Albums</code>. Add a few entries — they will populate the homepage automatically.</p>
+                <h4>Install SiteOrigin Page Builder</h4>
+                <p>The theme dashboard offers a one-click install link. The Widgets Bundle plugin is also recommended.</p>
               </div>
             </li>
             <li>
-              <span className="sf-step-num">4</span>
+              <span className="sf-step-num">04</span>
               <div>
-                <h4>Create the band page</h4>
-                <p>Add a new Page titled <em>The Band</em> with slug <code>the-band</code>. Set a featured image and write your bio. It will appear in section 04 of the homepage.</p>
+                <h4>Run the demo importer</h4>
+                <p>Go to <code>Appearance → Stiband Demo</code> and click <strong>Install demo content</strong>. All six pages, the primary menu, and the static front page are created automatically.</p>
               </div>
             </li>
             <li>
-              <span className="sf-step-num">5</span>
+              <span className="sf-step-num">05</span>
               <div>
-                <h4>Customize</h4>
-                <p>Open <code>Appearance → Customize</code> to edit hero text, accent color, social/streaming links (Spotify, Apple Music, YouTube, Instagram, TikTok, Bandcamp), and footer copy.</p>
+                <h4>Edit anything in Page Builder</h4>
+                <p>Open any page and click the <strong>Page Builder</strong> tab to drag, drop, edit, or remove rows. Use shortcodes <code>[stiband_flow_tours]</code>, <code>[stiband_flow_albums]</code>, etc. inside any Custom HTML widget.</p>
               </div>
             </li>
           </ol>
 
           <div className="sf-cta-row sf-center">
-            <a href={downloadUrl} className="sf-btn sf-btn-primary" download="stiband_flow.zip" data-testid="download-zip-button-bottom">
-              <Download size={18} />
+            <a href={downloadUrl} className="sf-btn" download="stiband_flow.zip" data-testid="download-zip-button-bottom">
+              <Download size={14} />
               <span>Download stiband_flow.zip</span>
             </a>
           </div>
@@ -165,11 +164,13 @@ const ThemeLanding = () => {
 
       <footer className="sf-footer">
         <div className="sf-container">
-          <div className="sf-footer-mark">STIBAND&nbsp;FLOW</div>
+          <div className="sf-footer-mark">STIBAND FLOW</div>
           <p className="sf-muted-small">
-            Theme name: <code>stiband_flow</code> · Folder name on disk: <code>stiband_flow</code> · Text domain: <code>stiband-flow</code>
+            FOLDER: <code>stiband_flow</code> · TEXT DOMAIN: <code>stiband-flow</code> · LICENSE: GPL v2 or later
           </p>
-          <p className="sf-muted-small">Licensed under GPL v2 or later. Original work — does not include any copyrighted assets from third-party themes.</p>
+          <p className="sf-muted-small">
+            ORIGINAL WORK · NO COPYRIGHTED ASSETS BUNDLED
+          </p>
         </div>
       </footer>
     </div>

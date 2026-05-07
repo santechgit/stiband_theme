@@ -1,33 +1,54 @@
 # Stiband Flow — WordPress Theme
 
 ## Original problem statement
-"can you create a wordpress theme" — user followed up: "i want to create this exact theme https://packs.siteorigin.com/bandit/ as stiband_flow theme in my wordpress"
+"can you create a wordpress theme" → "i want to create this exact theme https://packs.siteorigin.com/bandit/ as stiband_flow theme in my wordpress" → "all pages should be build with siteoriginpagebuilder" → "make sure the design and colors are the same as Bandit (pure black/white minimal)"
 
 ## Solution delivered
-A custom, original WordPress theme (folder name `stiband_flow`, theme name "Stiband Flow") inspired by the *structure* of the SiteOrigin Bandit site pack: hero → tour dates → new album → discography → band → news. Built from scratch (does not include any copyrighted Bandit/SiteOrigin assets), GPL v2.
+Full WordPress theme `stiband_flow` mirroring Bandit's pure-black/white minimalist aesthetic. Six pre-built pages (Home, Tour Guide, New Release, The Band, The Music, The Gallery) created via SiteOrigin Page Builder `panels_data` so every page is drag-and-drop editable.
 
-## What's been implemented (2026-02-07)
-- 17 PHP template files (style.css, functions.php, header, footer, front-page, page, single, single-album, archive, archive-album, archive-tour, 404, searchform, comments, index, plus inc/cpt.php, inc/customizer.php, inc/template-tags.php)
-- Two custom post types: **Tour** (date, venue, city, ticket URL) and **Album** (year, streaming URL, tracklist) with `album_genre` taxonomy
-- Customizer: Hero (eyebrow, title, subtitle, CTA, image), accent color, social/streaming links (Spotify, Apple, YouTube, Instagram, TikTok, Bandcamp), footer copy
-- Responsive dark editorial CSS (Bebas Neue display, Space Grotesk body, JetBrains Mono accents, accent #ff3b3b)
-- 4 footer widget areas, primary/social/footer menus, custom logo support, post formats, translation-ready
-- screenshot.png (1200×900), readme.txt, packaged ZIP (~92 KB)
-- React landing page at `/` previews the theme and serves the ZIP download via `/downloads/stiband_flow.zip`
+## Key files (35 total, 82 KB)
+- `style.css`, `functions.php`, `header.php`, `footer.php`, `front-page.php`, `index.php`, `page.php`, `single.php`, `single-album.php`, `archive.php`, `archive-album.php`, `archive-tour.php`, `404.php`, `comments.php`, `searchform.php`
+- `inc/cpt.php` (Tour & Album CPTs + meta boxes)
+- `inc/customizer.php` (hero, accent, social, footer)
+- `inc/template-tags.php`
+- `inc/siteorigin-panels.php` (Page Builder support, custom row styles, prebuilt layout, 5 shortcodes)
+- `inc/demo-importer.php` (one-click 6-page importer w/ panels_data, builds menu, sets static front)
+- `page-templates/home-panels.php`, `page-templates/full-width.php`
+- `assets/css/theme.css` (B&W Lato Bandit-style)
+- `assets/js/theme.js`
+- `screenshot.png`, `readme.txt`
 
-## How user installs
-1. Download `stiband_flow.zip` from the preview URL
-2. WP Admin → Appearance → Themes → Add New → Upload Theme → Activate
-3. Add Tours & Albums, create page slug `the-band`, customize via Appearance → Customize
+## SiteOrigin Page Builder integration
+- Theme support flag for SO Panels home page
+- 3 custom row styles registered (stiband_flow_hero, stiband_flow_dark, stiband_flow_alt)
+- Prebuilt theme layout in Page Builder library
+- 5 shortcodes for use inside Custom HTML widgets:
+  - `[stiband_flow_tours]`, `[stiband_flow_new_album]`, `[stiband_flow_albums]`, `[stiband_flow_band]`, `[stiband_flow_news]`
+- Admin notice prompts SO Page Builder install if missing
 
-## Backlog (P1)
-- Optional Page Builder/Gutenberg block patterns for Bandit-like rows
-- Demo content XML import (sample tours, albums, blog posts)
-- WooCommerce templates for merch store
+## Demo importer (Appearance → Stiband Demo)
+On click creates 6 pages with full `panels_data`:
+1. **Home** — Hero · Upcoming Shows · New Release · The Music · The Band · Latest News
+2. **Tour Guide** — Hero · Full tour-dates list
+3. **New Release** — Hero · Latest album spotlight · Other releases
+4. **The Band** — Hero · Bio + image · Next shows
+5. **The Music** — Hero · Full discography grid
+6. **The Gallery** — Hero · 3-col photo grid placeholder
+
+Then builds the primary menu (Home, Tour Guide, New Release, The Band, The Music, The Gallery) and sets Home as static front page. Idempotent (slugs prevent duplication).
+
+## Design decisions
+- Pure `#000` ↔ `#fff` only, no accent colour
+- Lato 100/300/400/700 from Google Fonts
+- Outlined transparent buttons, 1px border, no fill until hover
+- Section title pattern: bold first word + light second word + 60×2px underline
+- Alternating dark/light section flow
+
+## Download URL
+`/downloads/stiband_flow.zip` (82 KB, application/zip, HTTP 200 verified)
+
+## Backlog
+- TGM Plugin Activation for one-click install of SO Page Builder + Widgets Bundle
+- WXR demo content (sample tours, albums, posts) instead of empty CPTs
+- WooCommerce templates for merch
 - Audio player shortcode for embedded tracks
-- Theme child-theme starter
-
-## Backlog (P2)
-- Dark/light mode toggle in Customizer
-- Spotify/Apple Music oEmbed handlers
-- Newsletter signup widget
